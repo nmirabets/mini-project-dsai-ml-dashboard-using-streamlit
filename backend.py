@@ -20,6 +20,7 @@ def get_data_df(sql_query):
         return sql_query, df
 
 # Define the get_supabase_data_df function (Supabase PostgreSQL)
+@st.cache_data
 def get_supabase_data_df(sql_query):
     """
     Fetch data from Supabase PostgreSQL Sakila database
@@ -35,7 +36,6 @@ def get_supabase_data_df(sql_query):
         sql, df = get_supabase_data_df(query)
     """
     try:
-    
         # Create SQL engine
         engine = create_engine(db_connection_string)
         
